@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="مختبر تفاعلي ثلاثي الأبعاد لعناصر التماثل وعملياته والزمر النقطية (point groups): BCl3 و H2O والبنزين و CH4 و C2H6. إعداد: حسن أبو حشمة.">
+<meta name="description" content="مختبر تفاعلي ثلاثي الأبعاد لعناصر التماثل وعملياته والزمر النقطية (point groups): أمثلة المحاضرات وأسئلة السنوات: BCl3 و H2O والبنزين و CH4 و C2H6. إعداد: حسن أبو حشمة.">
 <meta name="author" content="Hasan Hishmeh">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Symmetry Elements &amp; Point Group · Hasan Hishmeh">
-<meta property="og:description" content="مختبر تفاعلي ثلاثي الأبعاد لعناصر التماثل وعملياته والزمر النقطية (point groups): BCl3 و H2O والبنزين و CH4 و C2H6. إعداد: حسن أبو حشمة.">
+<meta property="og:description" content="مختبر تفاعلي ثلاثي الأبعاد لعناصر التماثل وعملياته والزمر النقطية (point groups): أمثلة المحاضرات وأسئلة السنوات: BCl3 و H2O والبنزين و CH4 و C2H6. إعداد: حسن أبو حشمة.">
 <meta property="og:url" content="https://hasanhishmeh03-max.github.io/symmetry-elements-point-group/">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://hasanhishmeh03-max.github.io/symmetry-elements-point-group/">
@@ -118,8 +118,26 @@ mask-image: linear-gradient(to bottom, transparent 46%, #000 100%);
 @media (max-width: 560px) {
 .title::after { display: none; }
 }
-.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
+.tabs { display: grid; gap: 10px; }
+.modes { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); justify-self: start; }
+.modes button { padding: 7px 16px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.modes button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.modes .cnt { font-weight: 400; font-size: .8rem; opacity: .75; margin-inline-start: 4px; }
+.grp { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.grp-name { font-size: .86rem; font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 150px; }
+.grp-name small { display: block; font-weight: 400; font-size: .74rem; color: var(--muted); }
+.tab-lec { font-size: .68rem; color: var(--c-sh); }
+.tab.fam .tab-n { font-size: .9rem; color: inherit; font-weight: 600; }
+.tab.fam .tab-n small { display: block; font-weight: 400; font-size: .72rem; opacity: .8; }
+.tab[aria-selected="true"] .tab-lec { color: #FFD08A; }
+.panel, .card, .mol-head > * { min-width: 0; }
+.mol-name, .formula { overflow-wrap: anywhere; }
+.grp-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+.tab.num { min-width: 64px; padding: 5px 12px 6px; }
+.tab.num .tab-f { font-size: 1.05rem; }
+.tab .tab-k { font-size: .72rem; color: var(--muted); }
+.tab[aria-selected="true"] .tab-k { color: color-mix(in srgb, var(--surface) 72%, transparent); }
+@media (max-width: 640px) { .grp { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 .tab {
 flex: 0 0 auto;
 display: grid;
@@ -264,7 +282,24 @@ pointer-events: none;
 .seg button { display: grid; justify-items: center; gap: 1px; padding: 7px 8px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; line-height: 1.4; }
 .seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .seg small { font-size: .78rem; opacity: .8; }
+.lbl.empty { display: none !important; }
 .conf-note { margin: 10px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.65; }
+.lec-box { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+.lec-box .k { font-size: .82rem; color: var(--muted); }
+.chain { display: block; margin-top: 4px; font-size: .95rem; line-height: 1.6; direction: ltr; text-align: left; unicode-bidi: isolate; }
+.lec-note { margin: 8px 0 0; font-size: .86rem; line-height: 1.7; color: #9A5B00; }
+.q-head { font-size: .82rem; color: var(--muted); }
+.q-line { margin: 4px 0 10px; font-family: var(--font-sym); direction: ltr; text-align: left; unicode-bidi: isolate; font-size: 1rem; }
+.q-item { display: grid; place-items: center; min-height: 92px; padding: 10px; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--stage-a); }
+.q-item img { max-width: 100%; max-height: 200px; border-radius: 6px; }
+.q-item .tx { font-family: var(--font-sym); font-size: 1.6rem; direction: ltr; unicode-bidi: isolate; }
+.q-k { display: inline-block; margin-bottom: 6px; padding: 1px 10px; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: .8rem; }
+.reveal { width: 100%; margin-top: 12px; padding: 10px; border: 0; border-radius: 12px; background: var(--c-cn); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.q-tip { margin: 8px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
+.q-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.q-nav button { flex: 1; padding: 7px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: inherit; cursor: pointer; }
+.q-nav button:disabled { opacity: .4; cursor: default; }
+.ans-note { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: #FFF4E0; color: #7A4A00; font-size: .86rem; line-height: 1.7; }
 .el-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .el-head h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; }
 .bulk { display: flex; gap: 6px; }
@@ -355,9 +390,9 @@ body.busy .op { opacity: .45; pointer-events: none; }
 <h1 class="title" lang="en" dir="ltr" data-mirror="Symmetry Elements &amp; Point Group">Symmetry Elements &amp; Point Group</h1>
 <p class="credit">إعداد: حسن أبو حشمة</p>
 </div>
-<p class="subtitle">أمثلة محاضرة عناصر التماثل في مساق الطرق الفيزيوكيميائية في الكيمياء غير العضوية. لكل جزيء شكل ثلاثي الأبعاد تديره بيدك، وكل عملية تماثل تُطبَّق عليه أمامك.</p>
+<p class="subtitle">أمثلة محاضرات عناصر التماثل والزمر النقطية في مساق الطرق الفيزيوكيميائية في الكيمياء غير العضوية، وأسئلة السنوات السابقة مع حلولها. لكل جزيء شكل ثلاثي الأبعاد تديره بيدك، وكل عملية تماثل تُطبَّق عليه أمامك.</p>
 </div>
-<nav class="tabs" id="tabs" role="tablist" aria-label="اختر الجزيء"></nav>
+<nav class="tabs" id="tabs" aria-label="اختر الجزيء"></nav>
 </header>
 <main class="layout">
 <section class="stage" aria-label="الشكل ثلاثي الأبعاد">
@@ -544,10 +579,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MOLS;
 else root.SYM_MOLS = MOLS;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script src="molecules-extra.js"></script>
 <script>
 (function () {
 'use strict';
-const MOLS = window.SYM_MOLS;
+const EXTRA = window.SYM_EXTRA || { mols: [], lectures: [], exams: [], conf: {} };
+const MOLS = window.SYM_MOLS.concat(EXTRA.mols);
 const $ = (s, r = document) => r.querySelector(s);
 const DEG = Math.PI / 180;
 const FOV = 30 * DEG;
@@ -556,8 +593,11 @@ const SPEED = reduceMotion ? 0.6 : 1;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
 const sym = (l, s = '', p = '') => `<span class="sym"><i>${l}</i>${s ? `<sub>${s}</sub>` : ''}${p}</span>`;
-const ORD = { 2: 'ثنائي', 3: 'ثلاثي', 4: 'رباعي', 6: 'سداسي' };
-const ORD_EN = { 2: 'Two', 3: 'Three', 4: 'Four', 6: 'Six' };
+const ORD = { 2: 'ثنائي', 3: 'ثلاثي', 4: 'رباعي', 5: 'خماسي', 6: 'سداسي', 8: 'ثماني', 10: 'عشاري', 12: 'اثنا عشري' };
+const ORD_EN = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 8: 'Eight', 10: 'Ten', 12: 'Twelve' };
+const ordAr = (def) => (def.inf ? 'لا نهائي الرتبة' : ORD[def.n]);
+const ordEn = (def) => (def.inf ? 'Infinite' : ORD_EN[def.n]);
+const nTxt = (def) => (def.inf ? '∞' : def.n);
 const en = (t) => `<span lang="en" dir="ltr">${t}</span>`;
 const biName = (pair) => `${pair[0]} · ${en(pair[1])}`;
 const FAM = {
@@ -676,7 +716,14 @@ B: { r: 0.35, color: '#EE9C70' },
 C: { r: 0.33, color: '#5F6874' },
 O: { r: 0.34, color: '#E0453B' },
 Cl: { r: 0.42, color: '#3DAF57' },
+N: { r: 0.33, color: '#3C6FD6' }, F: { r: 0.31, color: '#8CCB4E' }, P: { r: 0.42, color: '#F08A24' }, S: { r: 0.42, color: '#E2BC2E' },
+Si: { r: 0.42, color: '#C2A877' }, Br: { r: 0.45, color: '#A43B2B' }, I: { r: 0.5, color: '#8A4BA8' }, Se: { r: 0.44, color: '#D99A2B' },
+Xe: { r: 0.48, color: '#3FA3BA' }, Al: { r: 0.44, color: '#B9A3A3' }, V: { r: 0.46, color: '#9AA3AF' }, Mn: { r: 0.46, color: '#9C7AC7' },
+Fe: { r: 0.46, color: '#D0743C' }, Co: { r: 0.46, color: '#4F73D6' }, Ni: { r: 0.46, color: '#4FB07C' }, Cu: { r: 0.46, color: '#C8803B' },
+Ru: { r: 0.48, color: '#2E8C8C' }, Cr: { r: 0.46, color: '#8A99C7' }, Mo: { r: 0.48, color: '#4AAFA9' }, Pt: { r: 0.48, color: '#AEB6C2' },
+M: { r: 0.46, color: '#7C5BD8' }, L: { r: 0.4, color: '#B25FC7' }, X: { r: 0.24, color: '#8E9AAB' }, Bu: { r: 0.42, color: '#B98B5E' },
 };
+const atomOf = (el) => ATOM[el] || ATOM.X;
 const BOND_R = 0.075;
 const AXIS_EXTRA = 1.0; // how far symmetry axes reach beyond the outermost atom
 function hexRgb(h) {
@@ -704,20 +751,20 @@ const plainOf = (def) => `${def.sym}${def.fam === 'i' ? '' : def.sub}${def.prime
 const elKey = (def) => `${def.fam}|${def.sub}|${def.prime}`;
 function titleOf(def) {
 if (def.fam === 'C') return def.principal
-? [`محور دوران ${ORD[def.n]}، وهو المحور الرئيسي`, `${ORD_EN[def.n]}-fold rotation axis, the principal axis`]
-: [`محور دوران ${ORD[def.n]}`, `${ORD_EN[def.n]}-fold rotation axis`];
-if (def.fam === 'S') return [`محور دوران غير حقيقي ${ORD[def.n]}`, `${ORD_EN[def.n]}-fold improper rotation axis`];
+? [`محور دوران ${ordAr(def)}، وهو المحور الرئيسي`, `${ordEn(def)}-fold rotation axis, the principal axis`]
+: [`محور دوران ${ordAr(def)}`, `${ordEn(def)}-fold rotation axis`];
+if (def.fam === 'S') return [`محور دوران غير حقيقي ${ordAr(def)}`, `${ordEn(def)}-fold improper rotation axis`];
 if (def.fam === 'sigma') return { h: ['مستوى مرآة أفقي', 'Horizontal mirror plane'], v: ['مستوى مرآة رأسي', 'Vertical mirror plane'], d: ['مستوى مرآة ثنائي السطوح', 'Dihedral mirror plane'] }[def.sub];
 return ['مركز انقلاب', 'Inversion center'];
 }
 function kindOf(def) {
-if (def.fam === 'C') return def.principal ? [`محور ${ORD[def.n]} رئيسي`, `principal ${def.n}-fold axis`] : [`محور ${ORD[def.n]}`, `${def.n}-fold axis`];
-if (def.fam === 'S') return [`محور غير حقيقي ${ORD[def.n]}`, `${def.n}-fold improper axis`];
+if (def.fam === 'C') return def.principal ? [`محور ${ordAr(def)} رئيسي`, `principal ${nTxt(def)}-fold axis`] : [`محور ${ordAr(def)}`, `${nTxt(def)}-fold axis`];
+if (def.fam === 'S') return [`محور غير حقيقي ${ordAr(def)}`, `${nTxt(def)}-fold improper axis`];
 if (def.fam === 'sigma') return { h: ['مستوى أفقي', 'horizontal plane'], v: ['مستوى رأسي', 'vertical plane'], d: ['مستوى ثنائي السطوح', 'dihedral plane'] }[def.sub];
 return ['مركز انقلاب', 'inversion center'];
 }
 function opsOf(def) {
-if (def.fam === 'C') return def.ops.map((n) => ({ kind: 'C', n, dir: def.dir, label: sym('C', String(n)), plain: `C${n}` }));
+if (def.fam === 'C') return def.ops.map((n) => ({ kind: 'C', n, inf: !!def.inf, dir: def.dir, label: sym('C', def.inf ? '∞' : String(n)), plain: def.inf ? 'C∞' : `C${n}` }));
 if (def.fam === 'S') return def.ops.map((n) => ({ kind: 'S', n, dir: def.dir, label: sym('S', String(n)), plain: `S${n}` }));
 if (def.fam === 'sigma') return [{ kind: 'sigma', normal: def.normal, label: symOf(def), plain: plainOf(def) }];
 return [{ kind: 'i', label: sym('i'), plain: 'i' }];
@@ -857,7 +904,7 @@ loop: makeMesh(sq, up, null, gl.LINE_LOOP),
 };
 }
 const S = {
-tab: 'bcl3', conf: 'staggered', mol: null,
+tab: 'bcl3', conf: 'staggered', mol: null, mode: 'fam', exam: null, item: 0, revealed: false,
 atoms: [], sites: [], elems: [], R: 2,
 selected: -1, labels: true, auto: false, xray: false,
 q: [0, 0, 0, 1], zoom: 1, fitD: 10,
@@ -869,7 +916,12 @@ const PM = new Float32Array(16), MV = new Float32Array(16), MVP = new Float32Arr
 let sizeDirty = true, needsRender = true, dragging = false;
 const requestRender = () => { needsRender = true; };
 const molFor = (tab, conf) => MOLS.find((m) => m.tab === tab && (!m.conf || m.conf === conf)) || MOLS[0];
-const molFromHash = () => { const h = (location.hash || '').replace('#', ''); return MOLS.find((m) => m.hash === h) || null; };
+const molById = (id) => MOLS.find((m) => m.id === id);
+const molFromHash = () => { const h = decodeURIComponent((location.hash || '').replace('#', '')); return MOLS.find((m) => m.hash === h) || null; };
+const examFromHash = () => { const m = /^exam-(\d)-(\d+)$/.exec((location.hash || '').replace('#', '')); return m ? [m[1], +m[2]] : null; };
+const LEC = EXTRA.lectures.length ? EXTRA.lectures : [];
+const lecOf = (m) => LEC.find((l) => l.tab === m.tab || l.tab === m.id);
+const confsOf = (tab) => MOLS.filter((m) => m.tab === tab && m.conf);
 function atomsOn(def, atoms) {
 const out = [];
 for (const a of atoms) {
@@ -890,7 +942,7 @@ return { x: vCross(y, n), y, z: n };
 function planeSize(b) {
 let hw = 0, hh = 0;
 for (const s of S.sites) {
-const r = ATOM[s.el].r;
+const r = atomOf(s.el).r;
 hw = Math.max(hw, Math.abs(vDot(s.p, b.x)) + r);
 hh = Math.max(hh, Math.abs(vDot(s.p, b.y)) + r);
 }
@@ -946,7 +998,7 @@ S.mol.bonds.forEach(([i, j]) => {
 S.bondObjs.push({ mesh: 'cyl', q: [0, 0, 0, 1], t: [0, 0, 0], s: [1, 1, 1], color: S.atoms[i].rgb, alpha: 1, lit: true, ai: i, bi: j, half: 0 });
 S.bondObjs.push({ mesh: 'cyl', q: [0, 0, 0, 1], t: [0, 0, 0], s: [1, 1, 1], color: S.atoms[j].rgb, alpha: 1, lit: true, ai: i, bi: j, half: 1 });
 });
-S.ghostObjs = S.sites.map((s) => { const r = ATOM[s.el].r * 1.04; return { mesh: 'sphere', q: [0, 0, 0, 1], t: s.p, s: [r, r, r], color: hexRgb(ATOM[s.el].color), alpha: 0.22, lit: true, trans: true }; });
+S.ghostObjs = S.sites.map((s) => { const r = atomOf(s.el).r * 1.04; return { mesh: 'sphere', q: [0, 0, 0, 1], t: s.p, s: [r, r, r], color: hexRgb(atomOf(s.el).color), alpha: 0.22, lit: true, trans: true }; });
 rebuildElemObjs();
 }
 function updateMolObjs() {
@@ -962,7 +1014,7 @@ function buildLabels() {
 labelsEl.textContent = '';
 for (const a of S.atoms) {
 const d = document.createElement('div');
-d.className = 'lbl atom'; d.textContent = a.label;
+d.className = 'lbl atom' + (a.label ? '' : ' empty'); d.textContent = a.label;
 labelsEl.appendChild(d); a.lbl = d;
 }
 for (const e of S.elems) {
@@ -977,8 +1029,8 @@ function loadMolecule(mol, keepView) {
 S.mol = mol; S.tab = mol.tab;
 if (mol.conf) S.conf = mol.conf;
 S.sites = mol.atoms.map((a) => ({ el: a.el, p: a.p.slice() }));
-S.atoms = mol.atoms.map((a, i) => ({ el: a.el, label: a.label, site: i, pos: a.p.slice(), r: ATOM[a.el].r, rgb: hexRgb(ATOM[a.el].color), lbl: null }));
-S.R = Math.max(...mol.atoms.map((a) => vLen(a.p) + ATOM[a.el].r));
+S.atoms = mol.atoms.map((a, i) => ({ el: a.el, label: a.label, site: i, pos: a.p.slice(), r: atomOf(a.el).r, rgb: hexRgb(atomOf(a.el).color), lbl: null }));
+S.R = Math.max(...mol.atoms.map((a) => vLen(a.p) + atomOf(a.el).r));
 const counts = {}, seen = {};
 mol.elements.forEach((d) => { const k = elKey(d); counts[k] = (counts[k] || 0) + 1; });
 S.elems = mol.elements.map((def, idx) => {
@@ -1141,7 +1193,7 @@ const L = op.label;
 if (op.kind === 'E') return [{ kind: 'pulse', dur: 1000, caption: `${L}: الهوية ${en('(identity)')}، لا تتحرك أي ذرة.` }];
 if (op.kind === 'C') {
 const ang = (2 * Math.PI) / op.n;
-return [{ kind: 'rot', axis: op.dir, ang, dur: rotDur(ang), caption: `${L}: دوران ${en('(rotation)')} بزاوية ${degText(op.n)} حول المحور` }];
+return [{ kind: 'rot', axis: op.dir, ang, dur: rotDur(ang), caption: op.inf ? `${L}: دوران ${en('(rotation)')} بأي زاوية حول المحور، وهنا 45° كمثال` : `${L}: دوران ${en('(rotation)')} بزاوية ${degText(op.n)} حول المحور` }];
 }
 if (op.kind === 'sigma') return [{ kind: 'ref', normal: op.normal, dur: 1300, caption: `${L}: انعكاس ${en('(reflection)')} في المستوى` }];
 if (op.kind === 'i') return [{ kind: 'inv', dur: 1400, caption: `${L}: انقلاب ${en('(inversion)')}، كل ذرة تمر عبر المركز إلى الجهة المقابلة` }];
@@ -1236,12 +1288,66 @@ hideHint();
 if (ms) capTimer = setTimeout(() => captionEl.classList.remove('show'), ms);
 }
 const hideHint = () => hintEl.classList.add('gone');
-const TAB_ORDER = ['bcl3', 'h2o', 'benzene', 'ch4', 'ethane'];
+const LEC_NAME = { 6: 'المحاضرة السادسة', 7: 'المحاضرة السابعة' };
+const FAMS = [
+{ k: 'low', ar: `1. ${sym('C', '1')} و ${sym('C', 's')} و ${sym('C', 'i')}<small>لا يوجد محور</small>` },
+{ k: 'cn', ar: `2. ${sym('C', 'n')} و ${sym('S', '2n')}<small>محور فقط</small>` },
+{ k: 'cnv', ar: `3. ${sym('C', 'nv')}<small>محور + مستويات رأسية</small>` },
+{ k: 'cnh', ar: `4. ${sym('C', 'nh')}<small>محور + مستوى أفقي</small>` },
+{ k: 'dn', ar: `5. ${sym('D', 'n')}<small>محور + C₂ عمودية، بلا مستويات</small>` },
+{ k: 'dnh', ar: `6. ${sym('D', 'nh')}<small>D + مستوى أفقي</small>` },
+{ k: 'dnd', ar: `7. ${sym('D', 'nd')}<small>D + مستويات σd</small>` },
+{ k: 'lin', ar: `8. الجزيئات الخطية<small>${sym('C', '∞v')} و ${sym('D', '∞h')}</small>` },
+{ k: 'high', ar: `9. التماثل العالي<small>${sym('T', 'd')} و ${sym('O', 'h')} و ${sym('I', 'h')}</small>` },
+];
+function famOf(m) {
+const [L, s] = m.pg;
+if (s.includes('∞')) return 'lin';
+if ('TOI'.includes(L)) return 'high';
+if (L === 'S') return 'cn';
+if (L === 'C') { if (s === '1' || s === 's' || s === 'i') return 'low'; if (s.endsWith('v')) return 'cnv'; if (s.endsWith('h')) return 'cnh'; return 'cn'; }
+if (s.endsWith('h')) return 'dnh'; if (s.endsWith('d')) return 'dnd'; return 'dn';
+}
+const lecRank = (m) => { const l = lecOf(m); return l ? LEC.indexOf(l) : 999; };
+const pgRank = (m) => (parseInt(m.pg[1], 10) || 0) * 10 + (m.pg[0] === 'S' ? 5 : 0);
+function chipLec(l) {
+const m = molFor(l.tab, S.conf);
+return `<button class="tab" type="button" data-tab="${l.tab}" aria-selected="false"><span class="tab-f">${m.formula}</span><span class="tab-n">${m.short}</span></button>`;
+}
+function chipExam(e, it) {
+const m = molById(it.mol);
+const face = it.text ? `<span class="tab-f">${it.text}</span>` : `<span class="tab-f" style="font-size:1rem">${m.short}</span>`;
+return `<button class="tab num" type="button" data-exam="${e.n}" data-k="${it.k}" aria-selected="false"><span class="tab-k">البند ${it.k}</span>${face}</button>`;
+}
 function renderTabs() {
-tabsEl.innerHTML = TAB_ORDER.map((t) => {
-const m = molFor(t, 'staggered');
-return `<button class="tab" type="button" role="tab" id="tab-${t}" data-tab="${t}" aria-selected="false"><span class="tab-f">${m.formula}</span><span class="tab-n">${m.short}</span></button>`;
-}).join('');
+const nItems = EXTRA.exams.reduce((t, e) => t + e.items.length, 0);
+let html = `<div class="modes"><button type="button" data-mode="fam" aria-pressed="${S.mode !== 'exam'}">الجزيئات حسب العائلة<span class="cnt">${MOLS.length}</span></button><button type="button" data-mode="exam" aria-pressed="${S.mode === 'exam'}">أسئلة السنوات<span class="cnt">${nItems}</span></button></div>`;
+if (S.mode !== 'exam') {
+const curF = S.fam || (S.mol ? famOf(S.mol) : 'low');
+html += `<div class="grp"><span class="grp-name">اختر العائلة<small>كل عائلة فيها أمثلة الدكتور وأسئلة السنوات</small></span><div class="grp-row">${FAMS.map((f) => `<button class="tab fam" type="button" data-fam="${f.k}" aria-selected="${f.k === curF}"><span class="tab-n">${f.ar}</span><span class="tab-k">${MOLS.filter((m) => famOf(m) === f.k).length} جزيء</span></button>`).join('')}</div></div>`;
+const f = FAMS.find((x) => x.k === curF);
+const list = MOLS.filter((m) => famOf(m) === curF).sort((a, b) => pgRank(a) - pgRank(b) || lecRank(a) - lecRank(b));
+html += `<div class="grp"><span class="grp-name">${f.ar}</span><div class="grp-row">${list.map((m) => `<button class="tab" type="button" data-id="${m.id}" aria-selected="false"><span class="tab-f">${m.formula}</span><span class="tab-n">${sym(m.pg[0], m.pg[1])} · ${m.conf ? m.shapeAr : m.short}</span>${lecOf(m) ? `<span class="tab-lec">مثال المحاضرة ${lecOf(m).lec}</span>` : ''}</button>`).join('')}</div></div>`;
+} else if (false) {
+for (const g of ['6', '7']) {
+const list = LEC.filter((l) => l.lec === g);
+html += `<div class="grp"><span class="grp-name">${LEC_NAME[g]}</span><div class="grp-row">${list.map(chipLec).join('')}</div></div>`;
+}
+} else {
+const cur = S.exam || EXTRA.exams[0];
+html += `<div class="grp"><span class="grp-name">اختر الامتحان</span><div class="grp-row">${EXTRA.exams.map((e) => `<button class="tab num" type="button" data-exam="${e.n}" data-k="1" data-pick="1" aria-selected="${e === cur}"><span class="tab-n" style="font-size:.88rem;color:inherit">${e.title}</span></button>`).join('')}</div></div>`;
+html += `<div class="grp"><span class="grp-name">${cur.q.replace(/^Q(\d+)\..*/, 'السؤال $1 · ما الزمرة النقطية؟')}</span><div class="grp-row">${cur.items.map((it) => chipExam(cur, it)).join('')}</div></div>`;
+}
+tabsEl.innerHTML = html;
+syncTabs();
+}
+function syncTabs() {
+if (S.mode !== 'exam' && S.mol && S.famMol !== S.mol) { S.famMol = S.mol; if (S.fam !== famOf(S.mol) && tabsEl.querySelector('[data-fam]')) { S.fam = famOf(S.mol); renderTabs(); return; } }
+tabsEl.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(S.mode === 'lec' && S.mol && b.dataset.tab === S.mol.tab)));
+tabsEl.querySelectorAll('[data-id]').forEach((b) => b.setAttribute('aria-selected', String(S.mode !== 'exam' && S.mol && b.dataset.id === S.mol.id)));
+tabsEl.querySelectorAll('[data-exam]').forEach((b) => b.setAttribute('aria-selected', String(S.mode === 'exam' && S.exam && b.dataset.exam === S.exam.n && (b.dataset.pick ? true : +b.dataset.k === S.item))));
+const sel = tabsEl.querySelector('[aria-selected="true"]');
+if (sel) { const r = sel.parentElement; const a = sel.getBoundingClientRect(), b = r.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) r.scrollLeft += (a.left + a.right) / 2 - (b.left + b.right) / 2; }
 }
 function classHTML(c) {
 const [coef, l, s, p] = c;
@@ -1249,10 +1355,11 @@ return `${coef ? `<span class="coef">${coef}</span>` : ''}${sym(l, s || '', p ||
 }
 function renderPanel() {
 const m = S.mol;
-tabsEl.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === m.tab)));
+syncTabs();
 const pg = sym(m.pg[0], m.pg[1]);
-molCardEl.innerHTML = `
-<div class="mol-head">
+const examLocked = S.mode === 'exam' && !S.revealed;
+molCardEl.innerHTML = (S.mode === 'exam' ? examHTML(m) : '') + (examLocked ? '' : `
+<div class="mol-head"${S.mode === 'exam' ? ' hidden' : ''}>
 <div class="formula">${m.formula}</div>
 <div>
 <h2 class="mol-name">${m.nameAr}</h2>
@@ -1262,8 +1369,9 @@ molCardEl.innerHTML = `
 </div>
 <div class="pg-line"><span class="pg-label">الزمرة النقطية (point group)</span><span class="pg-sym">${pg}</span><span class="pg-h">h = ${m.order}</span></div>
 <div class="ct-wrap"><table class="ct"><tr><th scope="row">${pg}</th>${m.classes.map((c) => `<td>${classHTML(c)}</td>`).join('')}</tr></table></div>
-<p class="ct-cap">هذا رأس جدول الصفات (character table) لهذه الزمرة: كل عمود صنف من العمليات، والرقم قبله عدد العمليات فيه، ومجموعها h.</p>`;
-if (m.tab === 'ethane') {
+<p class="ct-cap">هذا رأس جدول الصفات (character table) لهذه الزمرة: كل عمود صنف من العمليات، والرقم قبله عدد العمليات فيه، ومجموعها h.</p>${S.mode !== 'exam' ? lecHTML(m) : ''}${S.mode === 'exam' && S.cur && S.cur.note ? `<p class="ans-note">${S.cur.note}</p>` : ''}`);
+elementsEl.hidden = examLocked; infoEl.hidden = examLocked;
+if (m.tab === 'ethane' && S.mode !== 'exam') {
 confEl.hidden = false;
 confEl.innerHTML = `
 <div class="conf-head">الهيئة (conformation)</div>
@@ -1272,12 +1380,32 @@ confEl.innerHTML = `
 <button type="button" data-conf="eclipsed" aria-pressed="${S.conf === 'eclipsed'}">متطابقة <small lang="en">eclipsed · ${sym('D', '3h')}</small></button>
 </div>
 <p class="conf-note">الهيئة المتعاقبة أكثر استقراراً، وفيها ${sym('i')} و ${sym('σ', 'd')} و ${sym('S', '6')}. أما المتطابقة ففيها ${sym('σ', 'h')} و ${sym('σ', 'v')} و ${sym('S', '3')} بدلاً منها. بدّل بين الهيئتين وراقب كيف تتغير عناصر التماثل.</p>`;
+} else if (confsOf(m.tab).length > 1 && S.mode !== 'exam') {
+const list = confsOf(m.tab);
+confEl.hidden = false;
+confEl.innerHTML = `<div class="conf-head">الهيئة (conformation)</div><div class="seg">${list.map((x) => { const c = (EXTRA.conf[m.tab] || []).find((k) => k.id === x.id) || { ar: x.shapeAr, en: x.shapeEn }; return `<button type="button" data-conf="${x.conf}" aria-pressed="${x === m}">${c.ar} <small lang="en">${c.en} · ${sym(x.pg[0], x.pg[1])}</small></button>`; }).join('')}</div><p class="conf-note">قارن الهيئتين: في المتطابقة الحلقتان فوق بعضهما تماماً فيظهر ${sym('σ', 'h')}، وفي المتعاقبة الحلقة الخلفية مُدارة فيختفي ${sym('σ', 'h')} وتظهر مستويات ${sym('σ', 'd')}.</p>`;
 } else {
 confEl.hidden = true;
 confEl.textContent = '';
 }
 renderElements();
 renderInfo();
+}
+function lecHTML(m) {
+const l = lecOf(m);
+if (!l) return '';
+const chain = l.tab === 'ethane' || confsOf(l.tab).length > 1 ? l.chain : l.chain;
+return `<div class="lec-box"><span class="k">طريقة الدكتور في المحاضرة ${l.lec === '6' ? 'السادسة' : 'السابعة'}</span><span class="chain">${chain.replace(/([CDST])(\d+|∞)([hvd]?)/g, (all, a, b, c) => sym(a, b + c)).replace(/σ([hvd])/g, (all, a) => sym('σ', a))}</span>${l.note ? `<p class="lec-note">${l.note}</p>` : ''}</div>`;
+}
+function examHTML(m) {
+const e = S.exam, it = S.cur;
+const face = it.text ? `<div class="tx">${it.text}</div>` : `<img src="${it.img}" alt="البند ${it.k} كما في ورقة الامتحان" loading="lazy">`;
+const k = e.items.indexOf(it);
+let h = `<div class="q-head">${e.title}</div><div class="q-line">${e.q}</div><span class="q-k">البند ${it.k} من ${e.items.length}</span><div class="q-item">${face}</div>`;
+if (!S.revealed) h += `<button class="reveal" type="button" data-act="reveal">أظهر الحل</button><p class="q-tip">حاول أولاً: دوّر الشكل وابحث عن المحور الرئيسي، ثم محاور ${sym('C', '2')} العمودية عليه، ثم المستويات ومركز الانقلاب.</p>`;
+else h += `<div class="mol-head" style="margin-top:12px"><div class="formula">${m.formula}</div><div><h2 class="mol-name">${m.nameAr}</h2><p class="mol-sub">${m.shapeAr}</p></div></div>`;
+h += `<div class="q-nav"><button type="button" data-act="prev" ${k === 0 ? 'disabled' : ''}>→ البند السابق</button><button type="button" data-act="next" ${k === e.items.length - 1 ? 'disabled' : ''}>البند التالي ←</button></div>`;
+return h;
 }
 function famBlock(f, rows, n) {
 const F = FAM[f];
@@ -1352,23 +1480,58 @@ renderInfo();
 requestRender();
 }
 function go(m) {
+if (S.mode === 'exam') { S.mode = 'fam'; renderTabs(); }
 if (location.hash !== '#' + m.hash) {
 try { location.hash = m.hash; return; } catch (err) { /* load directly below */ }
 }
 loadMolecule(m, !!(S.mol && S.mol.tab === m.tab));
 }
+function openExam(n, k, viaHash) {
+const e = EXTRA.exams.find((x) => x.n === String(n));
+if (!e) return;
+const it = e.items.find((x) => x.k === k) || e.items[0];
+if (!viaHash) { const h = `exam-${e.n}-${it.k}`; if (location.hash !== '#' + h) { try { location.hash = h; return; } catch (err) { /* fall through */ } } }
+S.mode = 'exam'; S.exam = e; S.cur = it; S.item = it.k; S.revealed = false;
+if (!tabsEl.querySelector(`[data-exam="${e.n}"]:not([data-pick])`)) renderTabs();
+loadMolecule(molById(it.mol), false);
+}
+function route() {
+const ex = examFromHash();
+if (ex) { openExam(ex[0], ex[1], true); return true; }
+const m = molFromHash();
+if (m) { const was = S.mode; if (was === 'exam') { S.mode = 'fam'; renderTabs(); } if (m !== S.mol || was === 'exam') loadMolecule(m, !!(S.mol && S.mol.tab === m.tab && was !== 'exam')); return true; }
+return false;
+}
 tabsEl.addEventListener('click', (ev) => {
+const md = ev.target.closest('[data-mode]');
+if (md) {
+if (md.dataset.mode === S.mode) return;
+if (md.dataset.mode === 'exam') { const e = EXTRA.exams[0]; S.mode = 'exam'; renderTabs(); openExam(e.n, 1); }
+else { S.mode = 'fam'; renderTabs(); if (S.mol) { if (location.hash !== '#' + S.mol.hash) { try { location.hash = S.mol.hash; } catch (err) { /* ignore */ } } loadMolecule(S.mol, true); } else go(MOLS[0]); }
+return;
+}
+const fb = ev.target.closest('[data-fam]');
+if (fb) { S.fam = fb.dataset.fam; S.famMol = S.mol; renderTabs(); const first = tabsEl.querySelector('[data-id]'); if (first) go(molById(first.dataset.id)); return; }
+const byId = ev.target.closest('[data-id]');
+if (byId) { const m = molById(byId.dataset.id); if (m && m !== S.mol) go(m); return; }
+const ex = ev.target.closest('[data-exam]');
+if (ex) { openExam(ex.dataset.exam, +ex.dataset.k); return; }
 const b = ev.target.closest('[data-tab]');
 if (b && b.dataset.tab !== S.tab) go(molFor(b.dataset.tab, S.conf));
 });
+molCardEl.addEventListener('click', (ev) => {
+const b = ev.target.closest('button');
+if (!b || S.mode !== 'exam') return;
+const e = S.exam, k = e.items.indexOf(S.cur);
+if (b.dataset.act === 'reveal') { S.revealed = true; renderPanel(); requestRender(); }
+else if (b.dataset.act === 'prev' && k > 0) openExam(e.n, e.items[k - 1].k);
+else if (b.dataset.act === 'next' && k < e.items.length - 1) openExam(e.n, e.items[k + 1].k);
+});
 confEl.addEventListener('click', (ev) => {
 const b = ev.target.closest('[data-conf]');
-if (b && b.dataset.conf !== S.conf) go(molFor('ethane', b.dataset.conf));
+if (b && b.dataset.conf !== (S.mol && S.mol.conf)) { S.conf = b.dataset.conf; go(molFor(S.mol.tab, b.dataset.conf)); }
 });
-window.addEventListener('hashchange', () => {
-const m = molFromHash();
-if (m && m !== S.mol) loadMolecule(m, !!(S.mol && S.mol.tab === m.tab));
-});
+window.addEventListener('hashchange', () => { route(); });
 elementsEl.addEventListener('click', (ev) => {
 const b = ev.target.closest('button');
 if (!b) return;
@@ -1393,7 +1556,11 @@ toolbarEl.addEventListener('click', (ev) => {
 const b = ev.target.closest('button');
 if (!b || !S.mol) return;
 const act = b.dataset.act;
-if (act === 'top') { animateView(qOrient([0, 0, 1], [0, 1, 0])); setCaption(`منظر على امتداد ${TOP_NOTE[S.mol.id]}`, 3500); }
+if (act === 'top') {
+const pr = S.mol.elements.find((d) => d.fam === 'C' && d.principal);
+const note = TOP_NOTE[S.mol.id] || (pr ? `المحور ${symOf(pr)}` : 'المحور z');
+animateView(qOrient([0, 0, 1], [0, 1, 0])); setCaption(`منظر على امتداد ${note}`, 3500);
+}
 else if (act === 'home') { S.zoom = 1; animateView(homeQuat()); }
 else if (act === 'labels') { S.labels = !S.labels; b.setAttribute('aria-pressed', String(S.labels)); }
 else if (act === 'renumber') resetNumbering();
@@ -1494,12 +1661,13 @@ toolbarEl.querySelector('[data-act="xray"]').setAttribute('aria-pressed', String
 toolbarEl.querySelector('[data-act="labels"]').setAttribute('aria-pressed', String(S.labels));
 toolbarEl.querySelector('[data-act="auto"]').setAttribute('aria-pressed', String(S.auto));
 readTheme();
-renderTabs();
 if (gl) {
 try { initGL(); } catch (err) { gl = null; prog = null; showNoGL(); }
 canvas.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); prog = null; showNoGL(); });
 } else showNoGL();
-loadMolecule(molFromHash() || MOLS[0], false);
+if (examFromHash()) S.mode = 'exam';
+renderTabs();
+if (!route()) loadMolecule(MOLS[0], false);
 requestAnimationFrame(loop);
 loadVisits();
 }
