@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="مختبر تفاعلي ثلاثي الأبعاد لعناصر التماثل وعملياته والزمر النقطية (point groups): أمثلة المحاضرات وأسئلة السنوات: BCl3 و H2O والبنزين و CH4 و C2H6. إعداد: حسن أبو حشمة.">
+<meta name="description" content="مختبر تفاعلي ثلاثي الأبعاد لعناصر التماثل وعملياته والزمر النقطية (point groups): أمثلة المحاضرات وأسئلة إضافية: BCl3 و H2O والبنزين و CH4 و C2H6. إعداد: حسن أبو حشمة.">
 <meta name="author" content="Hasan Hishmeh">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Symmetry Elements &amp; Point Group · Hasan Hishmeh">
-<meta property="og:description" content="مختبر تفاعلي ثلاثي الأبعاد لعناصر التماثل وعملياته والزمر النقطية (point groups): أمثلة المحاضرات وأسئلة السنوات: BCl3 و H2O والبنزين و CH4 و C2H6. إعداد: حسن أبو حشمة.">
+<meta property="og:description" content="مختبر تفاعلي ثلاثي الأبعاد لعناصر التماثل وعملياته والزمر النقطية (point groups): أمثلة المحاضرات وأسئلة إضافية: BCl3 و H2O والبنزين و CH4 و C2H6. إعداد: حسن أبو حشمة.">
 <meta property="og:url" content="https://hasanhishmeh03-max.github.io/symmetry-elements-point-group/">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://hasanhishmeh03-max.github.io/symmetry-elements-point-group/">
@@ -390,7 +390,7 @@ body.busy .op { opacity: .45; pointer-events: none; }
 <h1 class="title" lang="en" dir="ltr" data-mirror="Symmetry Elements &amp; Point Group">Symmetry Elements &amp; Point Group</h1>
 <p class="credit">إعداد: حسن أبو حشمة</p>
 </div>
-<p class="subtitle">أمثلة محاضرات عناصر التماثل والزمر النقطية في مساق الطرق الفيزيوكيميائية في الكيمياء غير العضوية، وأسئلة السنوات السابقة مع حلولها. لكل جزيء شكل ثلاثي الأبعاد تديره بيدك، وكل عملية تماثل تُطبَّق عليه أمامك.</p>
+<p class="subtitle">أمثلة محاضرات عناصر التماثل والزمر النقطية في مساق الطرق الفيزيوكيميائية في الكيمياء غير العضوية، وأسئلة إضافية مع حلولها. لكل جزيء شكل ثلاثي الأبعاد تديره بيدك، وكل عملية تماثل تُطبَّق عليه أمامك.</p>
 </div>
 <nav class="tabs" id="tabs" aria-label="اختر الجزيء"></nav>
 </header>
@@ -1321,10 +1321,10 @@ return `<button class="tab num" type="button" data-exam="${e.n}" data-k="${it.k}
 }
 function renderTabs() {
 const nItems = EXTRA.exams.reduce((t, e) => t + e.items.length, 0);
-let html = `<div class="modes"><button type="button" data-mode="fam" aria-pressed="${S.mode !== 'exam'}">الجزيئات حسب العائلة<span class="cnt">${MOLS.length}</span></button><button type="button" data-mode="exam" aria-pressed="${S.mode === 'exam'}">أسئلة السنوات<span class="cnt">${nItems}</span></button></div>`;
+let html = `<div class="modes"><button type="button" data-mode="fam" aria-pressed="${S.mode !== 'exam'}">الجزيئات حسب العائلة<span class="cnt">${MOLS.length}</span></button><button type="button" data-mode="exam" aria-pressed="${S.mode === 'exam'}">أسئلة إضافية<span class="cnt">${nItems}</span></button></div>`;
 if (S.mode !== 'exam') {
 const curF = S.fam || (S.mol ? famOf(S.mol) : 'low');
-html += `<div class="grp"><span class="grp-name">اختر العائلة<small>كل عائلة فيها أمثلة الدكتور وأسئلة السنوات</small></span><div class="grp-row">${FAMS.map((f) => `<button class="tab fam" type="button" data-fam="${f.k}" aria-selected="${f.k === curF}"><span class="tab-n">${f.ar}</span><span class="tab-k">${MOLS.filter((m) => famOf(m) === f.k).length} جزيء</span></button>`).join('')}</div></div>`;
+html += `<div class="grp"><span class="grp-name">اختر العائلة<small>كل عائلة فيها أمثلة الدكتور والأسئلة الإضافية</small></span><div class="grp-row">${FAMS.map((f) => `<button class="tab fam" type="button" data-fam="${f.k}" aria-selected="${f.k === curF}"><span class="tab-n">${f.ar}</span><span class="tab-k">${MOLS.filter((m) => famOf(m) === f.k).length} جزيء</span></button>`).join('')}</div></div>`;
 const f = FAMS.find((x) => x.k === curF);
 const list = MOLS.filter((m) => famOf(m) === curF).sort((a, b) => pgRank(a) - pgRank(b) || lecRank(a) - lecRank(b));
 html += `<div class="grp"><span class="grp-name">${f.ar}</span><div class="grp-row">${list.map((m) => `<button class="tab" type="button" data-id="${m.id}" aria-selected="false"><span class="tab-f">${m.formula}</span><span class="tab-n">${sym(m.pg[0], m.pg[1])} · ${m.conf ? m.shapeAr : m.short}</span>${lecOf(m) ? `<span class="tab-lec">مثال المحاضرة ${lecOf(m).lec}</span>` : ''}</button>`).join('')}</div></div>`;
@@ -1335,7 +1335,7 @@ html += `<div class="grp"><span class="grp-name">${LEC_NAME[g]}</span><div class
 }
 } else {
 const cur = S.exam || EXTRA.exams[0];
-html += `<div class="grp"><span class="grp-name">اختر الامتحان</span><div class="grp-row">${EXTRA.exams.map((e) => `<button class="tab num" type="button" data-exam="${e.n}" data-k="1" data-pick="1" aria-selected="${e === cur}"><span class="tab-n" style="font-size:.88rem;color:inherit">${e.title}</span></button>`).join('')}</div></div>`;
+html += `<div class="grp"><span class="grp-name">اختر المجموعة</span><div class="grp-row">${EXTRA.exams.map((e) => `<button class="tab num" type="button" data-exam="${e.n}" data-k="1" data-pick="1" aria-selected="${e === cur}"><span class="tab-n" style="font-size:.88rem;color:inherit">${e.title}</span></button>`).join('')}</div></div>`;
 html += `<div class="grp"><span class="grp-name">${cur.q.replace(/^Q(\d+)\..*/, 'السؤال $1 · ما الزمرة النقطية؟')}</span><div class="grp-row">${cur.items.map((it) => chipExam(cur, it)).join('')}</div></div>`;
 }
 tabsEl.innerHTML = html;
@@ -1399,9 +1399,9 @@ return `<div class="lec-box"><span class="k">طريقة الدكتور في ال
 }
 function examHTML(m) {
 const e = S.exam, it = S.cur;
-const face = it.text ? `<div class="tx">${it.text}</div>` : `<img src="${it.img}" alt="البند ${it.k} كما في ورقة الامتحان" loading="lazy">`;
+const face = it.text ? `<div class="tx">${it.text}</div>` : `<img src="${it.img}" alt="البند ${it.k} كما في ورقة السؤال" loading="lazy">`;
 const k = e.items.indexOf(it);
-let h = `<div class="q-head">${e.title}</div><div class="q-line">${e.q}</div><span class="q-k">البند ${it.k} من ${e.items.length}</span><div class="q-item">${face}</div>`;
+let h = `<div class="q-head">أسئلة إضافية · المجموعة ${e.title}</div><div class="q-line">${e.q}</div><span class="q-k">البند ${it.k} من ${e.items.length}</span><div class="q-item">${face}</div>`;
 if (!S.revealed) h += `<button class="reveal" type="button" data-act="reveal">أظهر الحل</button><p class="q-tip">حاول أولاً: دوّر الشكل وابحث عن المحور الرئيسي، ثم محاور ${sym('C', '2')} العمودية عليه، ثم المستويات ومركز الانقلاب.</p>`;
 else h += `<div class="mol-head" style="margin-top:12px"><div class="formula">${m.formula}</div><div><h2 class="mol-name">${m.nameAr}</h2><p class="mol-sub">${m.shapeAr}</p></div></div>`;
 h += `<div class="q-nav"><button type="button" data-act="prev" ${k === 0 ? 'disabled' : ''}>→ البند السابق</button><button type="button" data-act="next" ${k === e.items.length - 1 ? 'disabled' : ''}>البند التالي ←</button></div>`;
